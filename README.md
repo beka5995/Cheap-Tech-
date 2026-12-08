@@ -104,20 +104,16 @@ The app stores these settings, favorites and shopping selections on the device.
 
 ## App Screenshots
 
-Below are screenshots showing the main features of StayGo.
+Here are the main screens and features of StayGo.
 
-| Home Screen | Explore & Search |
-|:---:|:---:|
-| <img src="assets/home.png" width="250"> | <img src="assets/explore%20and%20search.png" width="250"> |
+| Home | Explore & Search | Favorites |
+|:---:|:---:|:---:|
+| <img src="assets/home.png" width="300"> | <img src="assets/explore%20and%20search.png" width="300"> | <img src="assets/favorites.png" width="300"> |
 
-| Hotel Selection | Favorites |
-|:---:|:---:|
-| <img src="assets/add%20button%20function.png" width="250"> | <img src="assets/favorites.png" width="250"> |
+| Hotel Selection | Trip List | Notes & Theme |
+|:---:|:---:|:---:|
+| <img src="assets/add%20button%20function.png" width="300"> | <img src="assets/trip%20lists.png" width="300"> | <img src="assets/notes%20and%20dark%20or%20light%20mode.png" width="300"> |
 
-| Trip List | Notes & Dark/Light Mode |
-|:---:|:---:|
-| <img src="assets/trip%20lists.png" width="250"> | <img src="assets/notes%20and%20dark%20or%20light%20mode.png" width="250"> |
-
-| Sign Up & Login | Photo Journal |
-|:---:|:---:|
-| <img src="assets/sign%20up%20and%20login.png" width="250"> | <img src="assets/photo%20journal.png" width="250"> |
+| Sign Up & Login | Photo Journal | |
+|:---:|:---:|:---:|
+| <img src="assets/sign%20up%20and%20login.png" width="300"> | <img src="assets/photo%20journal.png" width="300"> | |
