@@ -76,9 +76,6 @@ Replace `PHONE_ID` with the actual ID from `flutter devices`. For wireless debug
 | Camera, gallery and GPS | `lib/ui/support.dart`, `product_page.dart`, `plans.dart` and `store_route.dart`. A personal price-tag photo and a damage report are separate workflows. |
 | Password hashing | `lib/database/account_store.dart` stores PBKDF2-HMAC-SHA256 hashes with 600,000 iterations and a random 16-byte salt per account. Raw passwords are not stored. Sign-in is local to the app or browser and does not authenticate with a remote service. |
 
-## Deep Linking support (+3 pts)
-
-**Format:** `narxoz://store/product/id`
 
 Run on Android with the app installed:
 
@@ -103,3 +100,16 @@ The desktop SQLite test uses the standard SQLite shared library. On Debian/Ubunt
 - Photos, exact finishes, product catalogue, price history and original offer fixtures come from the supplied CheapTech project. See `IMAGE_ASSETS.md` for photo provenance and localized fallbacks.
 - [FOSSGIS OSRM](https://routing.openstreetmap.de/about.html) uses [OpenStreetMap](https://www.openstreetmap.org/copyright) road data. Its public service limits heavy usage. CheapTech only initiates a route when requested and limits starts to once per second.
 - [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) open a pin or directions without an API key. The in-app drawing displays the OSRM route geometry.
+
+## App Screenshots
+
+Here are the main screens and features of SneakShop.
+
+
+| <img src="assets/homee (1).png" width="300"> | <img src="assets/homee (2).png" width="300"> | <img src="assets/homee (3).png" width="300"> |
+
+
+| <img src="assets/homee (4).png" width="300"> | <img src="assets/homee (5).png" width="300"> | <img src="assets/homee (6).png" width="300"> |
+
+
+| <img src="assets/homee (7).png" width="300"> |
