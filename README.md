@@ -108,7 +108,7 @@ Here are the main screens and features of StayGo.
 
 | Home | Explore & Search | Favorites |
 |:---:|:---:|:---:|
-| <img src="assets/home.png" width="300"> | <img src="assets/explore%20and%20search.png" width="300"> | <img src="assets/favorites.png" width="300"> |
+| <img src="assets/home1.png" width="300"> | <img src="assets/explore%20and%20search.png" width="300"> | <img src="assets/favorites.png" width="300"> |
 
 | Hotel Selection | Trip List | Notes & Theme |
 |:---:|:---:|:---:|
