@@ -103,13 +103,10 @@ The desktop SQLite test uses the standard SQLite shared library. On Debian/Ubunt
 
 ## App Screenshots
 
-Here are the main screens and features of SneakShop.
+| Discover | Compare | Saved |
+| :---: | :---: | :---: |
+| <img src="assets/homee%20%281%29.png" alt="Device catalog" width="215"> | <img src="assets/homee%20%282%29.png" alt="Headphone comparison" width="215"> | <img src="assets/homee%20%283%29.png" alt="Favorites and price targets" width="215"> |
 
-
-| <img src="assets/homee (1).png" width="300"> | <img src="assets/homee (2).png" width="300"> | <img src="assets/homee (3).png" width="300"> |
-
-
-| <img src="assets/homee (4).png" width="300"> | <img src="assets/homee (5).png" width="300"> | <img src="assets/homee (6).png" width="300"> |
-
-
-| <img src="assets/homee (7).png" width="300"> |
+| Settings | Device notes | Pickup location |
+| :---: | :---: | :---: |
+| <img src="assets/homee%20%284%29.png" alt="Profile and application settings" width="215"> | <img src="assets/homee%20%285%29.png" alt="Device notes" width="215"> | <img src="assets/homee%20%287%29.png" alt="Approximate pickup point and directions" width="215"> |
