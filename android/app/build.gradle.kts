@@ -4,6 +4,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// A prebuilt demonstration APK can be installed alongside a locally signed build.
+val standaloneApk = providers.gradleProperty("cheaptechStandalone").orNull == "true"
+
 android {
     namespace = "kz.cheaptech.mobile"
     compileSdk = flutter.compileSdkVersion
@@ -15,8 +18,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "kz.cheaptech.mobile"
+        applicationId = if (standaloneApk) "kz.cheaptech.mobile.online" else "kz.cheaptech.mobile"
+        manifestPlaceholders["cheaptechAppLabel"] = if (standaloneApk) "CheapTech Online" else "CheapTech"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
