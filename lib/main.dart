@@ -51,15 +51,27 @@ Future<void> main() async {
             .receiveBroadcastStream()
             .cast<bool>()
       : null;
-  final endpoint = Uri.parse(
-    const String.fromEnvironment(
-      'CHEAPTECH_CATALOG_URL',
-      defaultValue: 'http://10.0.2.2:8080/products.json',
-    ),
+  const configuredEndpoint = String.fromEnvironment(
+    'CHEAPTECH_CATALOG_URL',
+    defaultValue:
+        'https://raw.githubusercontent.com/beka5995/Cheap-Tech-/main/'
+        'catalog_api/products.json',
   );
+  final savedEndpoint = kDebugMode ? await store.read('catalogEndpoint') : null;
+  final savedUrl = savedEndpoint?['url'];
+  final endpoint =
+      (savedUrl is String ? Uri.tryParse(savedUrl) : null) ??
+      Uri.parse(configuredEndpoint);
   runApp(
     BlocProvider(
-      create: (_) => CatalogCubit(http.Client(), endpoint, connections),
+      create: (_) => CatalogCubit(
+        http.Client(),
+        endpoint,
+        connections,
+        saveEndpoint: kDebugMode
+            ? (url) => store.write('catalogEndpoint', {'url': url.toString()})
+            : null,
+      ),
       child: CatalogShell(
         dark: preferences.dark,
         app: (products) => CheapTechApp(
@@ -90,8 +102,10 @@ class CatalogShell extends StatelessWidget {
         title: 'CheapTech',
         debugShowCheckedModeBanner: false,
         theme: cheapTheme(dark ? Brightness.dark : Brightness.light),
-        builder: (context, _) =>
-            CatalogStatusView(context.watch<CatalogCubit>().state),
+        home: Builder(
+          builder: (context) =>
+              CatalogStatusView(context.watch<CatalogCubit>().state),
+        ),
       );
     },
   );

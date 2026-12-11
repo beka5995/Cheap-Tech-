@@ -1,7 +1,7 @@
 name: cheaptech
 description: Compare devices, delivered prices and buying targets.
 publish_to: none
-version: 1.0.5+6
+version: 1.0.7+8
 environment:
   sdk: '>=3.13.2 <4.0.0'
 dependencies:

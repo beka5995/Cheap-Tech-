@@ -32,8 +32,13 @@ class CatalogState {
 }
 
 class CatalogCubit extends Cubit<CatalogState> {
-  CatalogCubit(this.client, this.endpoint, Stream<bool>? connections)
-    : super(const CatalogState()) {
+  CatalogCubit(
+    this.client,
+    Uri endpoint,
+    Stream<bool>? connections, {
+    this.saveEndpoint,
+  }) : _endpoint = endpoint,
+       super(const CatalogState()) {
     _connection = connections?.distinct().listen(
       _onConnection,
       onError: (Object _) {},
@@ -42,7 +47,20 @@ class CatalogCubit extends Cubit<CatalogState> {
   }
 
   final http.Client client;
-  final Uri endpoint;
+  final Future<void> Function(Uri)? saveEndpoint;
+  Uri _endpoint;
+  Uri get endpoint => _endpoint;
+
+  Future<void> changeEndpoint(Uri next) async {
+    await saveEndpoint?.call(next);
+    if (isClosed) return;
+    _endpoint = next;
+    ++_generation;
+    _pending = null;
+    emit(CatalogState(offline: state.offline, recovering: !state.offline));
+    await refresh();
+  }
+
   StreamSubscription<bool>? _connection;
   Future<void>? _pending;
   int _generation = 0;

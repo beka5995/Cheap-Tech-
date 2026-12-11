@@ -324,19 +324,61 @@ Future<void> refreshShoppingData(BuildContext context) async {
   await Future.wait([if (catalog != null) catalog.refresh(), rates.refresh()]);
 }
 
-class CatalogStatusView extends StatelessWidget {
+class CatalogStatusView extends StatefulWidget {
   const CatalogStatusView(this.state, {super.key});
   final CatalogState state;
 
   @override
+  State<CatalogStatusView> createState() => _CatalogStatusViewState();
+}
+
+class _CatalogStatusViewState extends State<CatalogStatusView> {
+  final _server = TextEditingController();
+  bool _editing = false;
+  bool _saving = false;
+  String? _serverError;
+
+  @override
+  void dispose() {
+    _server.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveServer(CatalogCubit catalog) async {
+    final next = Uri.tryParse(_server.text.trim());
+    if (next == null ||
+        (next.scheme != 'http' && next.scheme != 'https') ||
+        next.host.isEmpty ||
+        next.userInfo.isNotEmpty) {
+      setState(() => _serverError = 'Enter a full HTTP or HTTPS URL.');
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _serverError = null;
+    });
+    try {
+      await catalog.changeEndpoint(next);
+      if (mounted) setState(() => _editing = false);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _serverError = 'Could not save this address.');
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
     final colors = Theme.of(context).colorScheme;
     final catalog = context.read<CatalogCubit>();
     final host = catalog.endpoint.host;
     return Scaffold(
       body: SafeArea(
         child: Center(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -366,10 +408,40 @@ class CatalogStatusView extends StatelessWidget {
                   ),
                   if (!state.offline) ...[
                     const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: catalog.refresh,
-                      child: const Text('Try again'),
+                    SelectableText(
+                      catalog.endpoint.toString(),
+                      textAlign: TextAlign.center,
                     ),
+                    const SizedBox(height: 8),
+                    if (!_editing)
+                      FilledButton(
+                        onPressed: catalog.refresh,
+                        child: const Text('Try again'),
+                      ),
+                    if (_editing) ...[
+                      TextField(
+                        controller: _server,
+                        enabled: !_saving,
+                        keyboardType: TextInputType.url,
+                        autocorrect: false,
+                        decoration: InputDecoration(
+                          labelText: 'Catalog URL',
+                          errorText: _serverError,
+                        ),
+                      ),
+                      FilledButton(
+                        onPressed: _saving ? null : () => _saveServer(catalog),
+                        child: const Text('Save and retry'),
+                      ),
+                    ] else if (catalog.saveEndpoint != null &&
+                        state.products == null)
+                      TextButton(
+                        onPressed: () {
+                          _server.text = catalog.endpoint.toString();
+                          setState(() => _editing = true);
+                        },
+                        child: const Text('Change server'),
+                      ),
                   ],
                 ] else ...[
                   const CircularProgressIndicator(),

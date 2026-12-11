@@ -333,6 +333,54 @@ void main() {
     },
   );
 
+  testWidgets('catalog server can be corrected from the startup error', (
+    tester,
+  ) async {
+    final wrong = Uri.parse('http://10.0.2.2:8080/products.json');
+    final right = Uri.parse('http://192.168.68.101:8080/products.json');
+    final requested = <Uri>[];
+    final saved = <Uri>[];
+    final cubit = CatalogCubit(
+      MockClient((request) async {
+        requested.add(request.url);
+        return request.url == right
+            ? http.Response.bytes(utf8.encode(apiPayload), 200)
+            : http.Response('Unavailable', 503);
+      }),
+      wrong,
+      null,
+      saveEndpoint: (url) async => saved.add(url),
+    );
+    addTearDown(cubit.close);
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: cubit,
+        child: CatalogShell(
+          dark: false,
+          app: (products) => MaterialApp(
+            home: Scaffold(body: Text('Loaded ${products.length} models')),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(wrong.toString()), findsOneWidget);
+    await tester.tap(find.text('Change server'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bad URL');
+    await tester.tap(find.text('Save and retry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a full HTTP or HTTPS URL.'), findsOneWidget);
+    expect(saved, isEmpty);
+
+    await tester.enterText(find.byType(TextField), right.toString());
+    await tester.tap(find.text('Save and retry'));
+    await tester.pumpAndSettle();
+    expect(saved, [right]);
+    expect(requested, [wrong, right]);
+    expect(find.text('Loaded 24 models'), findsOneWidget);
+  });
+
   for (final size in [
     const Size(320, 568),
     const Size(390, 844),
